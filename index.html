@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lakshmi Arpan | Portfolio</title>
+  <style>
+    /* ===== GLOBAL ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", sans-serif; background: #f9f9f9; color: #222; }
+    nav { background: #111; padding: 15px; text-align: center; }
+    nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+    nav ul li { margin: 0 12px; }
+    nav ul li a { text-decoration: none; color: #fff; font-weight: 600; padding: 8px 14px; border-radius: 6px; transition: 0.3s; }
+    nav ul li a:hover, nav ul li a.active { background: #ff4081; color: #fff; }
+
+    section { display: none; padding: 60px 20px; min-height: 80vh; text-align: center; animation: fadeIn 0.5s; }
+    section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+
+    h2 { margin-bottom: 20px; font-size: 2em; color: #333; }
+
+    /* HOME */
+    .intro-container { display: flex; align-items: center; justify-content: center; flex-wrap: wrap-reverse; gap: 40px; }
+    .intro-left img { width: 260px; height: 260px; border-radius: 50%; border: 5px solid #ff4081; object-fit: cover; }
+    .intro-right { max-width: 500px; text-align: left; }
+    .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #ff4081; color: #fff; border-radius: 30px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+    .btn:hover { background: #e73370; }
+
+    /* LIST STYLES */
+    .achievement-list { list-style: none; margin: 15px auto; max-width: 600px; text-align: left; }
+    .achievement-list li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+
+    /* RESUME */
+    .resume-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 20px; }
+    .resume-column { flex: 1 1 300px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: left; }
+    .skill-bar { width: 100%; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin-top: 5px; }
+    .skill-level { height: 100%; background: #ff4081; }
+    .skill-badge { display: inline-block; background: #ff4081; color: #fff; padding: 5px 12px; margin: 5px; border-radius: 20px; font-size: 0.9em; }
+
+    /* PROJECTS */
+    .project-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .project-card { width: 260px; background: #fff; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.2); overflow: hidden; text-align: center; }
+    .project-card img { width: 100%; height: 180px; object-fit: cover; }
+
+    /* FOOTER */
+    footer { background: #111; color: #fff; text-align: center; padding: 12px; position: fixed; bottom: 0; width: 100%; }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('education')">Education</a></li>
+      <li><a href="#" onclick="showPage('certifications')">Certifications</a></li>
+      <li><a href="#" onclick="showPage('resume')">Resume</a></li>
+      <li><a href="#" onclick="showPage('achievements')">Achievements</a></li>
+      <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <div class="intro-container">
+      <div class="intro-right">
+        <h1>Lakshmi Arpan</h1>
+        <h2>Actor | Instrumentalist | Creative Artist</h2>
+        <p>Known for the role of <strong>Kivi</strong> in the Kannada film <em>Melobba Maayaavi (2022)</em>.</p>
+        <a href="#" class="btn" onclick="showPage('resume')">Explore Resume</a>
+      </div>
+      <div class="intro-left">
+        <img src="profile.jpg" alt="Lakshmi Arpan">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Lakshmi Arpan is a multi-talented artist with experience in acting, music, dance, and cinematography.
+    Passionate about creative arts and storytelling, Lakshmi has showcased skills both on screen and on stage.</p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="achievement-list">
+      <li>Bachelor of Engineering</li>
+      <li>Vpuc</li>
+      <li>Narendra School</li>
+    </ul>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="achievement-list">
+      <li>Adobe Photoshop</li>
+      <li>Internship in Web Development</li>
+      <li>Attended Newgen Workshop</li>
+    </ul>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <div class="resume-box">
+      <div class="resume-column">
+        <h3>Technical Skills</h3>
+        <div class="skills">
+          <div><span>HTML</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+          <div><span>CSS</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+          <div><span>JavaScript</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+          <div><span>C</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+          <div><span>C++</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+          <div><span>Java</span><div class="skill-bar"><div class="skill-level" style="width:80%"></div></div></div>
+        </div>
+      </div>
+      <div class="resume-column">
+        <h3>Non-Technical Skills</h3>
+        <span class="skill-badge">Instrumentalist (Flute, Tabla, Drums...)</span>
+        <span class="skill-badge">Dancer</span>
+        <span class="skill-badge">Yakshagana Artist</span>
+        <span class="skill-badge">Cinematographer</span>
+        <span class="skill-badge">Actor - Melobba Maayaavi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <ul class="achievement-list">
+      <li>Acted as <strong>Kivi</strong> in <em>Melobba Maayaavi</em> (2022)</li>
+      <li>Performed Yakshagana in multiple plays</li>
+      <li>Skilled live performances (flute, tabla, percussion)</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-cards">
+      <div class="project-card">
+        <img src="clickkart.jpg" alt="ClickKart">
+        <h3>ClickKart</h3>
+        <p>E-commerce platform with modern UI and checkout system.</p>
+      </div>
+      <div class="project-card">
+        <img src="cookmate logo.png" alt="AI Cooking Assistant">
+        <h3>AI Cooking Assistant</h3>
+        <p>AI-powered assistant giving personalized recipes and substitutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:lakshmiarpanbetta@gmail.com">lakshmiarpanbetta@gmail.com</a></p>
+    <p>Phone: +91-8073102393</p>
+    <p>
+      <a href="https://www.instagram.com/lakshmi_arpan/?hl=en">Instagram</a> | 
+      <a href="https://in.linkedin.com/in/lakshmi-arpan-19775b378">LinkedIn</a>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>&copy; 2025 Lakshmi Arpan | Portfolio</footer>
+
+  <!-- SCRIPT -->
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+  </script>
+</body>
+</html>
